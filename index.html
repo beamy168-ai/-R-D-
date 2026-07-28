@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Her</title>
+
+<!-- // EDIT: fonts — Cormorant for the display voice, Jost for the quiet utility voice -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#100c08;
+    --ivory:#f6f0e2;
+    --gold:#b08c53;
+    --gold-bright:#d9b876;
+    --blush:#e7c6b8;
+    --bronze:#2a2015;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- shared ---------- */
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    color:var(--gold-bright);
+    opacity:0.85;
+  }
+  .display{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:400;
+    line-height:1.05;
+  }
+  .section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:8vh 6vw;
+    position:relative;
+  }
+
+  /* ---------- signature element: the drawn ink line ---------- */
+  .seal-line{
+    width:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    margin:2.6rem auto;
+    transition:width 1.4s cubic-bezier(.16,.84,.44,1);
+  }
+  .seal-line.drawn{width:min(340px, 60vw);}
+
+  /* ---------- hero ---------- */
+  .hero{background:radial-gradient(ellipse at 50% 30%, #1b140c 0%, var(--ink) 70%);}
+  .hero .eyebrow{margin-bottom:1.6rem; animation:fadeUp 1.4s ease both;}
+  .hero h1{
+    /* // EDIT: her name */
+    font-size:clamp(3.2rem, 11vw, 8rem);
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:0.01em;
+    animation:fadeUp 1.4s ease 0.2s both;
+  }
+  .hero p.sub{
+    font-size:clamp(0.95rem, 1.6vw, 1.15rem);
+    letter-spacing:0.06em;
+    color:var(--blush);
+    max-width:32ch;
+    margin-top:1.8rem;
+    animation:fadeUp 1.4s ease 0.4s both;
+  }
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:6vh;
+    font-size:0.68rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--gold);
+    opacity:0.7;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:0.35;}50%{opacity:0.85;}}
+
+  /* ---------- praise sections ---------- */
+  .study{
+    max-width:720px;
+  }
+  .study .num{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.1rem;
+    color:var(--gold);
+    opacity:0.7;
+    display:block;
+    margin-bottom:0.6rem;
+  }
+  .study h2{
+    font-size:clamp(2.1rem, 5.4vw, 3.6rem);
+    font-weight:400;
+  }
+  .study p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(1.25rem, 2.4vw, 1.65rem);
+    font-weight:400;
+    font-style:italic;
+    line-height:1.55;
+    color:var(--ivory);
+    opacity:0.92;
+    margin-top:1.4rem;
+    max-width:56ch;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity 1s cubic-bezier(.16,.84,.44,1), transform 1s cubic-bezier(.16,.84,.44,1);
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* alternate warm backgrounds per section for a slow gradient drift */
+  .bg-a{background:linear-gradient(180deg, var(--ink), #16100a);}
+  .bg-b{background:linear-gradient(180deg, #16100a, #1c1409);}
+  .bg-c{background:linear-gradient(180deg, #1c1409, #120d08);}
+
+  /* ---------- closing ---------- */
+  .closing{background:radial-gradient(ellipse at 50% 60%, #1b140c 0%, var(--ink) 75%);}
+  .closing .display{
+    font-size:clamp(1.8rem, 4.6vw, 3rem);
+    font-style:italic;
+    max-width:20ch;
+  }
+  .closing .signature{
+    margin-top:2.4rem;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.2rem;
+    color:var(--gold-bright);
+    letter-spacing:0.04em;
+    /* // EDIT: your name / signature */
+  }
+
+  /* ---------- closing photo frames ---------- */
+  .frames{
+    display:flex;
+    gap:1.4rem;
+    justify-content:center;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    margin-top:2.8rem;
+  }
+  .frame{
+    width:180px;
+    aspect-ratio:4/5;
+    border:1px solid rgba(176,140,83,0.55);
+    padding:10px;
+    background:rgba(230,196,168,0.03);
+    position:relative;
+  }
+  .frame:nth-child(2){
+    width:210px;
+    aspect-ratio:4/5;
+    transform:translateY(-14px);
+  }
+  .frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .frame .placeholder{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    border:1px dashed rgba(230,196,168,0.35);
+    font-family:'Jost',sans-serif;
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:rgba(230,196,168,0.55);
+    padding:0.6rem;
+  }
+
+  /* focus visibility for accessibility, even with no interactive controls yet */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold-bright);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <section class="section hero">
+    <span class="eyebrow">a study in beauty</span>
+    <!-- // EDIT: replace "Her Name" with the name -->
+    <h1 class="display">Her Name</h1>
+    <!-- // EDIT: subtitle line under the name -->
+    <p class="sub">Some things are looked at. She is the reason looking was ever worth doing.</p>
+    <span class="scroll-cue">scroll ↓</span>
+  </section>
+
+  <!-- ============ STUDY I ============ -->
+  <section class="section bg-a">
+    <div class="study reveal">
+      <span class="num">I.</span>
+      <h2 class="display">The Eyes</h2>
+      <div class="seal-line"></div>
+      <!-- // EDIT: this line and every praise line below — make it specific to her -->
+      <p>Everyone else in the room is lit from outside. She is lit from somewhere further in, and it shows first in her eyes.</p>
+    </div>
+  </section>
+
+  <!-- ============ STUDY II ============ -->
+  <section class="section bg-b">
+    <div class="study reveal">
+      <span class="num">II.</span>
+      <h2 class="display">The Smile</h2>
+      <div class="seal-line"></div>
+      <p>It arrives late and means it. Which is exactly why every version of it is worth waiting for.</p>
+    </div>
+  </section>
+
+  <!-- ============ STUDY III ============ -->
+  <section class="section bg-c">
+    <div class="study reveal">
+      <span class="num">III.</span>
+      <h2 class="display">The Way She Moves</h2>
+      <div class="seal-line"></div>
+      <p>Grace isn't a pose held still. It's what's left over when someone stops performing and simply is — and she never seemed to notice she had it.</p>
+    </div>
+  </section>
+
+  <!-- ============ STUDY IV ============ -->
+  <section class="section bg-c">
+    <div class="study reveal">
+      <span class="num">IV.</span>
+      <h2 class="display">What Beauty Is, Really</h2>
+      <div class="seal-line"></div>
+      <p>Not the surface — the whole sentence underneath it. Kindness worn like it costs nothing. A mind that makes a room brighter before her face does.</p>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING ============ -->
+  <section class="section closing">
+    <p class="eyebrow">in closing</p>
+    <!-- // EDIT: final line -->
+    <h2 class="display" style="margin-top:1.2rem;">Beautiful was never the whole word for it. It was only ever the first one.</h2>
+    <div class="seal-line"></div>
+
+    <!-- // EDIT: photo frames — replace each .placeholder div with
+         <img src="photo1.jpg" alt="..."> once you have the images.
+         The middle frame sits slightly taller/raised on purpose. -->
+    <div class="frames">
+      <div class="frame">
+        <div class="placeholder">photo one</div>
+        <!-- <img src="photo1.jpg" alt="Her, wherever this was taken"> -->
+      </div>
+      <div class="frame">
+        <div class="placeholder">photo two</div>
+        <!-- <img src="photo2.jpg" alt="Her, wherever this was taken"> -->
+      </div>
+      <div class="frame">
+        <div class="placeholder">photo three</div>
+        <!-- <img src="photo3.jpg" alt="Her, wherever this was taken"> -->
+      </div>
+    </div>
+
+    <!-- // EDIT: sign it -->
+    <p class="signature">— always</p>
+  </section>
+
+<script>
+  // Scroll-triggered reveal for each study + its ink line drawing in behind it
+  const reveals = document.querySelectorAll('.reveal');
+  const lines = document.querySelectorAll('.seal-line');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        const line = entry.target.querySelector('.seal-line');
+        if(line){
+          setTimeout(() => line.classList.add('drawn'), 350);
+        }
+      }
+    });
+  }, { threshold: 0.35 });
+
+  reveals.forEach(el => io.observe(el));
+
+  // closing section's line isn't inside .reveal, observe it directly
+  const closingLine = document.querySelector('.closing .seal-line');
+  if(closingLine){
+    const io2 = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('drawn');
+      });
+    }, { threshold: 0.5 });
+    io2.observe(closingLine);
+  }
+</script>
+
+</body>
+</html>
